@@ -24,7 +24,7 @@ Install the `gs` CLI and load the plugin directly in Claude Code:
 
 ```bash
 curl -fsSL https://gitslice.io/install.sh | sh
-claude --plugin-dir ./gitslice-plugins/gitslice/plugins/gitslice
+claude --plugin-dir ./gitslice-plugins/gitslice
 ```
 
 Or install the skill directly into any supported coding-agent harness via the CLI:

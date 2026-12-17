@@ -5,8 +5,8 @@ coding agents. It ships:
 
 - **`.claude-plugin/plugin.json`** — Claude Code plugin manifest.
 - **`skills/gitslice/SKILL.md`** — Canonical Gitslice workflow skill (slices,
-  stacked changesets, ancestor guides, `.gitslice/hooks.yaml`,
-  `.gitslice/agent.yaml`, and MCP).
+  stacked changesets, ancestor guides, `.gitslice/config.yaml` `hooks:` and
+  `agent:`, and MCP).
 - **`.mcp.json`** — Pre-wired local stdio MCP server (`gs mcp`).
 - **`hooks/hooks.json`** — Lightweight Claude Code lifecycle hooks that surface
   `gs context`, inherited `.gs/ancestor-guides/`, `gs hooks status`, and
@@ -78,10 +78,10 @@ Pi discovers project skills under `.pi/skills/<name>/SKILL.md`:
 mkdir -p .pi/skills/gitslice && cp plugins/gitslice/skills/gitslice/SKILL.md .pi/skills/gitslice/SKILL.md
 ```
 
-### Project-Wide Setup via `.gitslice/agent.yaml`
+### Project-Wide Setup via `.gitslice/config.yaml` (`agent:`)
 
-Slices that define `.gitslice/agent.yaml` can project settings and skill links
-for all five harnesses in one command:
+Slices that define `agent:` in `.gitslice/config.yaml` can project settings and
+skill links for all five harnesses in one command:
 
 ```sh
 gs workspace agent-setup --harness all
