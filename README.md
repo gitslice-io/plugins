@@ -1,8 +1,8 @@
-# Official Gitslice Plugins (`gitslice:plugins`)
+# Official Gitslice Plugins (`gitslice/plugins`)
 
 First-party IDE and coding-agent plugin bundles for working with Gitslice slices, stacked changesets, ancestor guides, local hooks, and MCP servers.
 
-- **Public slice:** [`gitslice:plugins`](https://gitslice.io/slices/gitslice/plugins) (`/gitslice/plugins`)
+- **Public slice:** [`gitslice/plugins`](https://gitslice.io/slices/gitslice/plugins) (`//gitslice/plugins`)
 
 ## Available Plugins
 
@@ -17,7 +17,7 @@ See [`gitslice/README.md`](gitslice/README.md) for complete setup instructions a
 Check out only the plugins slice:
 
 ```bash
-gs init gitslice:plugins ./gitslice-plugins
+gs init gitslice/plugins ./gitslice-plugins
 ```
 
 Install the `gs` CLI and load the plugin directly in Claude Code:
@@ -36,6 +36,6 @@ gs workspace agent-setup --harness all
 
 ## Related Public Slices
 
-- [`gitslice:cli`](https://gitslice.io/slices/gitslice/cli) — Standalone `gs` CLI & local runner daemon
-- [`gitslice:gitslice`](https://gitslice.io/slices/gitslice/gitslice) — Full Go core repository
-- [`gitslice:web`](https://gitslice.io/slices/gitslice/web) — Web app, docs, and hosted `SKILL.md` / `llms.txt`
+- [`gitslice/cli`](https://gitslice.io/slices/gitslice/cli) — Standalone `gs` CLI & local runner daemon
+- [`gitslice/gitslice`](https://gitslice.io/slices/gitslice/gitslice) — Full Go core repository
+- [`gitslice/web`](https://gitslice.io/slices/gitslice/web) — Web app, docs, and hosted `SKILL.md` / `llms.txt`
