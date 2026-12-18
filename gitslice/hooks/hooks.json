@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh -c 'd=\"$PWD\"; while [ \"$d\" != \"/\" ] && [ ! -f \"$d/.gs/slice.json\" ]; do d=\"$(dirname \"$d\")\"; done; if [ -f \"$d/.gs/slice.json\" ] && command -v gs >/dev/null 2>&1; then gs context --format text 2>/dev/null || true; if [ -d \"$d/.gs/ancestor-guides\" ]; then echo \"Inherited ancestor agent guides: $d/.gs/ancestor-guides/\"; fi; if [ -f .gitslice/config.yaml ] || [ -f .gitslice/hooks.yaml ]; then gs hooks status 2>/dev/null || true; fi; fi'",
+            "command": "sh -c 'd=\"$PWD\"; while [ \"$d\" != \"/\" ] && [ ! -f \"$d/.gs/slice.json\" ]; do d=\"$(dirname \"$d\")\"; done; if [ -f \"$d/.gs/slice.json\" ] && command -v gs >/dev/null 2>&1; then gs context --format text 2>/dev/null || true; if [ -d \"$d/.gs/ancestor-guides\" ]; then echo \"Inherited ancestor agent guides: $d/.gs/ancestor-guides/\"; fi; if [ -f .gitslice/config.yaml ]; then gs hooks status 2>/dev/null || true; fi; fi'",
             "timeout": 5
           },
           {
