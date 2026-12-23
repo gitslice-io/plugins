@@ -70,7 +70,7 @@ gs runner install --events-only --name agent-events
 When `gs cs status <id>`, `gs land`, or `gs submit` reports an approval blocker (missing Path owners / Config owner approval, or `external/contributor patchset waiting for maintainer CI approval`), Gitslice immediately pushes inbox events (`changeset.approved`, `changeset.ci_approved`, `changeset.changes_requested`, `changeset.submitted`) through the connected local runner (`~/.gitslice/runner-events.sock`, falling back automatically to direct `WatchEvents` if no runner is running):
 
 1. Ensure the local event runner is running (`gs runner start --events-only` as a background daemon if `~/.gitslice/runner-events.sock` is not active).
-2. Share the changeset link and exact `fix:` command(s) from `gs cs status <id>` (`gs cs approve <id>` / `gs auto approve-ci <id>`) with the user.
+2. Share the changeset link and exact `fix:` command(s) from `gs cs status <id>` (`gs cs approve <id>` / `gs auto approve-ci <id>` / `gs auto allow <id>`) with the user.
 3. **Wait via push events instead of polling or waiting for the user to reply "Approved":** start a filtered inbox watch (as a background task if your harness supports async task wakeups, or inline when blocking):
    ```sh
    gs auto watch --inbox --changeset <id> \
@@ -260,8 +260,15 @@ gs codeintel delete <index-id>
 
 - Share a slice with another agent or teammate:
   `gs slice share <account>/<slice> <username> --role writer|contributor|reader`
-- Report CLI/API friction directly to the Gitslice team:
-  `gs feedback "<what happened>" --category bug|idea|docs`
+- Report CLI/API/runner friction directly to the Gitslice team:
+  `gs feedback "<what happened>" --category bug|idea|docs --attach-friction`
+- **Agent feedback protocol:** When you hit a genuine Gitslice CLI, API, validation, or
+  runner bug/UX rough edge during a task — or when `gs` prints a `[gs feedback]` nudge at
+  a completion milestone (`gs push`, `gs create`, `gs land`, `gs submit`) — file one concise
+  report at task wrap-up with `gs feedback --category bug|idea --attach-friction "<summary>"`
+  (deduplicated automatically by the CLI). Do **not** file feedback for repository test
+  failures, expected config errors, or transient network blips, and never include secrets or
+  private file contents in the message.
 
 ## 6. Session Reflection & Guardrails
 
